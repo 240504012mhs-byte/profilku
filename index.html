@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- [hawoopp nama ku Siti Tuhfatul Asfia bisaa juga di call asaa ] -->
+  <title>Namamu — Pastel Scrapbook Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #fdebf3;
+      --sky-blue: #c8e7ff;
+      --soft-pink: #ffd6e8;
+      --gingham-pink: #ffe8f2;
+      --ink: #3c3547;
+      --muted: #6e647a;
+      --border: #4a4158;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-pink);
+      background-image: radial-gradient(#f5c6dc 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .scrapbook-wrapper {
+      width: 100%;
+      max-width: 720px;
+      background: var(--white);
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 6px 6px 0px #e8bfd4;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-banner {
+      background: linear-gradient(110deg, var(--sky-blue) 0%, #e7f4ff 55%, var(--gingham-pink) 55%);
+      border-bottom: 2.5px solid var(--border);
+      padding: 24px 24px 36px 24px;
+      position: relative;
+    }
+
+    .gingham-patch {
+      position: absolute;
+      top: 0; right: 0; width: 45%; height: 100%;
+      background-image:
+        linear-gradient(90deg, rgba(255, 182, 213, 0.35) 50%, transparent 50%),
+        linear-gradient(rgba(255, 182, 213, 0.35) 50%, transparent 50%);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .stickers-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      font-family: 'Fredoka', sans-serif;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 2px 2px 0px var(--border);
+      letter-spacing: 0.5px;
+    }
+
+    .badge.blue { background: #dff1ff; }
+    .badge.pink { background: #ffe0ee; }
+    .badge.yellow { background: #fff7cc; }
+
+    .kaomoji {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-left: auto;
+    }
+
+    .profile-section { padding: 0 26px 24px 26px; position: relative; }
+
+    .avatar-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+      margin-top: -46px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 3;
+      flex-wrap: wrap;
+    }
+
+    .avatar-frame {
+      width: 108px; height: 108px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      background: #e9e9e9;
+      overflow: hidden;
+      box-shadow: 3px 3px 0px var(--border);
+      flex-shrink: 0;
+    }
+
+    .avatar-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+    }
+
+    .name-block h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .name-block .subtitle {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .bio-box {
+      background: #faf6fc;
+      border: 2px dashed #c8b6d6;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--white);
+      box-shadow: 3px 3px 0px #edd5e4;
+    }
+
+    .card.pastel-blue { background: #f2f9ff; }
+    .card.pastel-pink { background: #fff5fa; }
+
+    .card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .card ul li::before {
+      content: "✦ ";
+      color: #d97aa6;
+      font-weight: bold;
+    }
+
+    .bottom-banner {
+      background: linear-gradient(180deg, var(--soft-pink) 0%, #fff0f7 100%);
+      border-top: 2.5px solid var(--border);
+      padding: 20px 26px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .photo-slot {
+      aspect-ratio: 1 / 1;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+      overflow: hidden;
+      box-shadow: 2px 2px 0px var(--border);
+    }
+
+    .photo-slot img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.05);
+      transition: filter 0.3s ease;
+    }
+
+    .photo-slot img:hover { filter: grayscale(0%); }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .social-btn {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 16px;
+      box-shadow: 2px 2px 0px var(--border);
+      transition: transform 0.15s ease;
+    }
+
+    .social-btn:hover {
+      transform: translate(-1px, -1px);
+      background: var(--sky-blue);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 14px;
+      background: #fff9fc;
+      border-top: 1.5px solid #ead8e4;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="scrapbook-wrapper">
+    <!-- Banner Atas ala Layout CORTIS -->
+    <header class="top-banner">
+      <div class="gingham-patch"></div>
+      <div class="stickers-row">
+        <span class="badge blue">cool!</span>
+        <span class="badge pink">stunning!</span>
+        <span class="badge yellow">★ 09</span>
+        <span class="badge">cortis!</span>
+        <span class="kaomoji">{ ´ • ω • ´ }</span>
+      </div>
+    </header>
+
+    <!-- Bagian Profil Utama -->
+    <section class="profile-section">
+      <div class="avatar-row">
+        <div class="avatar-frame">
+          <!-- ['profil.jpg' lalu ganti link placeholder di bawah menjadi 'profil.jpg'] -->
+          <img src="https://via.placeholder.com/300x300.png?text=Foto+Profil" alt="Foto Profil">
+        </div>
+        <div class="name-block">
+          <!-- [Siti Tuhfatul Asfia bisa di call asaa] -->
+          <h1>Nama Lengkap Kamu ♡</h1>
+          <!-- [240504012 Universitas Islam Negeri Mataram] -->
+          <p class="subtitle">NIM: 240504012 • S1 Kewirausahaan (Semester 5)</p>
+        </div>
+      </div>
+
+      <!-- Bio ini sudah disesuaikan dengan latar belakangmu -->
+      <div class="bio-box">
+        Halo! Aku mahasiswi S1 Kewirausahaan semester 5 yang tertarik dengan dunia bisnis kreatif, <em>branding</em> produk, dan desain konten. Saat ini aku sedang menyusun proposal metodologi penelitian sambil terus mengasah kreativitas lewat desain visual dan editing foto estetik!
+      </div>
+
+      <!-- Kartu Aktivitas & Minat (Sudah disesuaikan dengan profilmu) -->
+      <div class="grid-cards">
+        <div class="card pastel-blue">
+          <div class="card-title">★ Akademik & Proyek</div>
+          <ul>
+            <li>Program Studi: S1 Kewirausahaan</li>
+            <li>Fokus saat ini: Berlajar </li>
+            <li>Minat bisnis: Branding & pemasaran digital</li>
+            <!-- [EDIT DI SINI: Ganti kota asal/domisilimu jika ingin ditampilkan] -->
+            <li>Domisili: Lombok Timur / Kota Kamu</li>
+          </ul>
+        </div>
+
+        <div class="card pastel-pink">
+          <div class="card-title">♡ Favorites & Vibe</div>
+          <ul>
+            <li>Grup & Musik Favorit: CORTIS</li>
+            <li>Hobi: Desain Canva & edit foto ala <em>photobooth</em></li>
+            <li>Kebiasaan: Catat belanja & <em>self-reward</em></li>
+            <li>Estetika: Pastel scrapbook & monokrom</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- [@aasfia_] -->
+      <div class="social-row">
+        <a href="https://instagram.com/username_kamu" target="_blank" class="social-btn">Instagram</a>
+        <a href="https://tiktok.com/@username_kamu" target="_blank" class="social-btn">TikTok</a>
+        <a href="https://github.com/username_kamu" target="_blank" class="social-btn">GitHub</a>
+        <a href="mailto:emailkamu@example.com" class="social-btn">Email</a>
+      </div>
+    </section>
+
+    <!-- Banner Bawah: Mini Galeri Monokrom ala CORTIS -->
+    <section class="bottom-banner">
+      <div class="stickers-row">
+        <span class="badge pink">precious</span>
+        <span class="badge">moodboard & gallery ☆</span>
+      </div>
+      <div class="gallery-grid">
+        <!-- [EDIT DI SINI: Upload 3 foto (misal hasil editan photobooth / foto favoritmu) bernama foto1.jpg, foto2.jpg, foto3.jpg ke GitHub, lalu ganti src-nya] -->
+        <div class="photo-slot">
+          <img src="https://via.placeholder.com/300x300.png?text=Foto+1" alt="Galeri 1">
+        </div>
+        <div class="photo-slot">
+          <img src="https://via.placeholder.com/300x300.png?text=Foto+2" alt="Galeri 2">
+        </div>
+        <div class="photo-slot">
+          <img src="https://via.placeholder.com/300x300.png?text=Foto+3" alt="Galeri 3">
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <!-- [asaainhere] -->
+      © 2026 Namamu • Inspired by CORTIS Pastel Layout (cattoegi)
+    </footer>
+  </main>
+
+</body>
+</html>
